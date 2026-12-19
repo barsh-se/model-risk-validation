@@ -41,4 +41,6 @@ partitioning scheme and validation sequence. The project records provisional fin
 acceptance tolerances in `configs/validation_criteria.yaml` before evaluating candidate
 models on holdout observations.
 
-The implementation and experiments will follow the stages described in the research design.
+The [mathematical foundations](docs/mathematical_foundations.md) describe the
+reference valuation formulas and numerical checks. The implementation and experiments
+follow the stages described in the research design.

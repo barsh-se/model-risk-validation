@@ -1,6 +1,7 @@
 .DS_Store
 .venv/
 .pytest_cache/
+.hypothesis/
 .ruff_cache/
 __pycache__/
 *.py[cod]
