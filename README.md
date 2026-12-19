@@ -44,6 +44,14 @@ Use `--profile full` to increase the number of sampled market configurations.
 The command writes partitioned price data, quality checks, parameter coverage,
 Monte Carlo comparisons and a configuration manifest under `data/generated/`.
 
+Estimate the candidate pricing models on training and development data:
+
+```bash
+python -m research.fit_models
+```
+
+This saves fitted models and development diagnostics in `models/demo/`.
+
 ## Research protocol
 
 See [research design](docs/research_design.md) for the proposed numerical methodology,
@@ -58,3 +66,5 @@ follow the stages described in the research design.
 See [data methodology](docs/data_methodology.md) and
 [benchmark methodology](docs/benchmark_methodology.md) for the sampling and numerical
 verification protocols.
+The [model specifications](docs/model_specifications.md) describe the estimation
+objectives and candidate architectures.
