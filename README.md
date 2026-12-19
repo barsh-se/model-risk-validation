@@ -34,6 +34,16 @@ python -m pytest
 python -m ruff check .
 ```
 
+Generate the synthetic reference datasets and independent numerical benchmarks:
+
+```bash
+python -m research.generate_data --profile demo
+```
+
+Use `--profile full` to increase the number of sampled market configurations.
+The command writes partitioned price data, quality checks, parameter coverage,
+Monte Carlo comparisons and a configuration manifest under `data/generated/`.
+
 ## Research protocol
 
 See [research design](docs/research_design.md) for the proposed numerical methodology,
@@ -44,3 +54,7 @@ models on holdout observations.
 The [mathematical foundations](docs/mathematical_foundations.md) describe the
 reference valuation formulas and numerical checks. The implementation and experiments
 follow the stages described in the research design.
+
+See [data methodology](docs/data_methodology.md) and
+[benchmark methodology](docs/benchmark_methodology.md) for the sampling and numerical
+verification protocols.

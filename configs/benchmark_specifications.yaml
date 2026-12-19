@@ -1,0 +1,44 @@
+quadrature:
+  order: 512
+  cutoff: 500.0
+  refined_order: 1024
+  refined_cutoff: 1000.0
+  tolerance_spot_normalised: 0.000001
+monte_carlo:
+  paths: 32768
+  time_steps: [64, 128, 256]
+  seed: 7301
+cases:
+  - name: at_the_money
+    spot: 100.0
+    strike: 100.0
+    maturity: 1.0
+    rate: 0.03
+    dividend: 0.01
+    initial_variance: 0.04
+    long_run_variance: 0.04
+    mean_reversion: 2.0
+    vol_of_variance: 0.30
+    correlation: -0.65
+  - name: negative_feller_margin
+    spot: 100.0
+    strike: 110.0
+    maturity: 0.25
+    rate: 0.04
+    dividend: 0.02
+    initial_variance: 0.025
+    long_run_variance: 0.025
+    mean_reversion: 0.8
+    vol_of_variance: 0.70
+    correlation: -0.85
+  - name: positive_correlation
+    spot: 120.0
+    strike: 100.0
+    maturity: 2.0
+    rate: -0.005
+    dividend: 0.01
+    initial_variance: 0.09
+    long_run_variance: 0.06
+    mean_reversion: 1.5
+    vol_of_variance: 0.50
+    correlation: 0.55
