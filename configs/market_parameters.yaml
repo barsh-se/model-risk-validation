@@ -1,0 +1,12 @@
+# Annualised rates and variances in decimal units. Time in years.
+# The contract strike is sampled relative to spot.
+spot: [60.0, 180.0]
+strike_over_spot: [0.65, 1.45]
+maturity: [0.08, 3.0]
+rate: [-0.02, 0.08]
+dividend: [0.0, 0.05]
+initial_variance: [0.01, 0.16]
+long_run_variance: [0.01, 0.16]
+mean_reversion: [0.5, 5.0]
+vol_of_variance: [0.10, 0.90]
+correlation: [-0.90, 0.70]

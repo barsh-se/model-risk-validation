@@ -1,0 +1,23 @@
+# Distinct market draws in each partition; contracts share market_id within a partition.
+demo:
+  train_markets: 512
+  development_markets: 96
+  calibration_markets: 96
+  holdout_markets: 128
+  confirmation_markets: 128
+  contracts_per_market: 8
+full:
+  train_markets: 4096
+  development_markets: 512
+  calibration_markets: 512
+  holdout_markets: 1024
+  confirmation_markets: 1024
+  contracts_per_market: 16
+seeds:
+  train: 1101
+  development: 1102
+  calibration: 1103
+  holdout: 1104
+  confirmation: 1105
+  stress: 1106
+  portfolio: 1107

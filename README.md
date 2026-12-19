@@ -1,0 +1,44 @@
+# Derivatives Model Risk Validation
+
+This project examines the reliability of statistical and neural approximations to European
+option prices under Heston stochastic volatility. Valuation error, no-arbitrage conditions,
+financial sensitivities and approximation uncertainty determine whether a candidate is
+suitable for a specified financial use.
+
+## Research sequence
+
+```text
+market parameters and option contracts
+    -> reference valuation and numerical convergence
+    -> grouped synthetic data and frozen estimation specifications
+    -> candidate pricing models
+    -> independent valuation and sensitivity validation
+    -> financial consistency, explanation and stress diagnostics
+    -> uncertainty, financial materiality and remediation
+```
+
+The reference model defines a controlled experiment. Agreement with its synthetic prices
+establishes approximation accuracy within the stated assumptions. Empirical validation
+against observed option markets requires separate data and calibration.
+
+## Setup
+
+Open the repository root in Cursor. Use Python 3.10, 3.11 or 3.12.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m pytest
+python -m ruff check .
+```
+
+## Research protocol
+
+See [research design](docs/research_design.md) for the proposed numerical methodology,
+partitioning scheme and validation sequence. The project records provisional financial
+acceptance tolerances in `configs/validation_criteria.yaml` before evaluating candidate
+models on holdout observations.
+
+The implementation and experiments will follow the stages described in the research design.

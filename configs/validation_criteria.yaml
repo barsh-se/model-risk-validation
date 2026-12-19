@@ -1,0 +1,20 @@
+# Illustrative tolerances for a hypothetical desk. Freeze before holdout scoring.
+# Price error metrics use fractions of spot; Greeks use units stated in the protocol.
+valuation:
+  mean_absolute_spot_normalised: 0.0025
+  p95_absolute_spot_normalised: 0.01
+  absolute_signed_mean_spot_normalised: 0.001
+financial_consistency:
+  violation_frequency: 0.01
+  price_violation_spot_normalised: 0.0001
+sensitivities:
+  delta_mae: 0.03
+  spot_scaled_gamma_mae: 0.10
+  vega_per_vol_point_spot_normalised_mae: 0.001
+stress:
+  p95_absolute_spot_normalised: 0.025
+uncertainty:
+  nominal_coverage: 0.90
+  minimum_empirical_coverage: 0.85
+materiality:
+  aggregate_valuation_error_over_gross_notional: 0.005
