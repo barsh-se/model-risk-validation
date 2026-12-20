@@ -61,6 +61,15 @@ python -m research.validate_valuation
 The command verifies provenance, opens the holdout partition and writes valuation
 and financial consistency diagnostics to `outputs/valuation/`.
 
+Validate Greeks and the financial impact of incorrect delta estimates:
+
+```bash
+python -m research.validate_sensitivities
+```
+
+This writes reference and candidate sensitivities, step-size comparisons and
+controlled hedge scenarios to `outputs/sensitivities/`.
+
 ## Research protocol
 
 See [research design](docs/research_design.md) for the proposed numerical methodology,
@@ -79,3 +88,5 @@ The [model specifications](docs/model_specifications.md) describe the estimation
 objectives and candidate architectures.
 See [validation methodology](docs/validation_methodology.md) and
 [acceptance criteria](docs/acceptance_criteria.md) for the financial evaluation rules.
+The [sensitivity methodology](docs/sensitivity_methodology.md) defines the Greeks
+and static hedge experiment.
