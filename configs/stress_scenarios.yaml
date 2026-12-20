@@ -1,0 +1,38 @@
+market_count: 64
+contracts_per_market: 4
+boundary_fraction: 0.05
+quadrature_tolerance_spot: 0.000001
+scenarios:
+  - name: fresh_training_domain
+  - name: spot_down_30
+    multiply: {spot: 0.70}
+  - name: spot_up_30
+    multiply: {spot: 1.30}
+  - name: volatility_shock
+    multiply: {initial_variance: 2.25, long_run_variance: 1.50}
+  - name: rates_up_300bp
+    add: {rate: 0.03}
+  - name: rates_down_400bp
+    add: {rate: -0.04}
+  - name: correlation_minus_098
+    set: {correlation: -0.98}
+  - name: correlation_plus_095
+    set: {correlation: 0.95}
+  - name: short_maturity_boundary
+    set: {maturity: 0.08}
+  - name: short_maturity_extrapolation
+    set: {maturity: 0.01}
+  - name: deep_in_the_money
+    set: {strike_over_spot: 0.45}
+  - name: deep_out_of_the_money
+    set: {strike_over_spot: 1.75}
+  - name: variance_parameter_uncertainty
+    set: {mean_reversion: 0.25, vol_of_variance: 1.2}
+  - name: combined_equity_volatility_shock
+    multiply: {spot: 0.70, initial_variance: 2.25, long_run_variance: 1.50}
+    add: {rate: 0.02}
+    set: {correlation: -0.95}
+input_noise:
+  seed: 10102
+  relative_std: {spot: 0.005, strike: 0.005, initial_variance: 0.05, long_run_variance: 0.05}
+  absolute_std: {rate: 0.001, dividend: 0.001, maturity: 0.002, correlation: 0.02}

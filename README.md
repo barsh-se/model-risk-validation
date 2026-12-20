@@ -70,6 +70,15 @@ python -m research.validate_sensitivities
 This writes reference and candidate sensitivities, step-size comparisons and
 controlled hedge scenarios to `outputs/sensitivities/`.
 
+Evaluate model explanations, market stress and numerical robustness:
+
+```bash
+python -m research.validate_robustness
+```
+
+The command writes attribution, economic response, stress scenario, input-error
+and precision diagnostics to `outputs/robustness/`.
+
 ## Research protocol
 
 See [research design](docs/research_design.md) for the proposed numerical methodology,
@@ -90,3 +99,5 @@ See [validation methodology](docs/validation_methodology.md) and
 [acceptance criteria](docs/acceptance_criteria.md) for the financial evaluation rules.
 The [sensitivity methodology](docs/sensitivity_methodology.md) defines the Greeks
 and static hedge experiment.
+See [robustness methodology](docs/robustness_methodology.md) for the explanation
+and stress design.

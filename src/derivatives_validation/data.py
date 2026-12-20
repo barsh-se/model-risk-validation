@@ -49,7 +49,7 @@ def generate_partition(
     cutoff: float = 500.0,
 ) -> pd.DataFrame:
     """Generate market groups and independently stratified option contracts."""
-    if partition not in PARTITIONS or contracts_per_market < 1:
+    if partition not in (*PARTITIONS, "stress") or contracts_per_market < 1:
         raise ValueError("Invalid partition or contract count.")
     market_stream, contract_stream = np.random.SeedSequence(seed).spawn(2)
     market_seed = int(market_stream.generate_state(1)[0])
