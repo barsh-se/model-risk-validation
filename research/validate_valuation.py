@@ -14,8 +14,12 @@ from derivatives_validation.estimation import load_candidates
 from derivatives_validation.validation import evaluate_valuation
 
 
-def verified_holdout(data: Path, model_dir: Path, config_dir: Path) -> pd.DataFrame:
-    """Verify the data and frozen model specifications before opening the holdout."""
+def verified_partition(
+    data: Path, model_dir: Path, config_dir: Path, partition: str = "holdout"
+) -> pd.DataFrame:
+    """Verify frozen model provenance before opening an independent partition."""
+    if partition not in ("calibration", "holdout", "confirmation"):
+        raise ValueError("Expected a separate evaluation partition.")
     data_manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
     model_manifest = json.loads((model_dir / "manifest.json").read_text(encoding="utf-8"))
     if model_manifest["specifications"] != load_yaml(config_dir / "model_specifications.yaml"):
@@ -24,16 +28,16 @@ def verified_holdout(data: Path, model_dir: Path, config_dir: Path) -> pd.DataFr
         digest = hashlib.sha256((config_dir / filename).read_bytes()).hexdigest()
         if digest != data_manifest["config_sha256"][filename]:
             raise ValueError(f"Frozen specification checksum mismatch: {filename}.")
-    for name in ("train", "development", "holdout"):
+    for name in ("train", "development", partition):
         filename = f"{name}.csv"
         digest = hashlib.sha256((data / filename).read_bytes()).hexdigest()
         if digest != data_manifest["data_sha256"][filename]:
             raise ValueError(f"Data checksum mismatch: {filename}.")
         if name in ("train", "development") and digest != model_manifest["data_hashes"][name]:
             raise ValueError(f"Fitted model provenance mismatch: {filename}.")
-    frame = pd.read_csv(data / "holdout.csv")
-    if set(frame["partition"]) != {"holdout"}:
-        raise ValueError("Expected the independent holdout partition.")
+    frame = pd.read_csv(data / f"{partition}.csv")
+    if set(frame["partition"]) != {partition}:
+        raise ValueError(f"Expected the independent {partition} partition.")
     return frame
 
 
@@ -45,7 +49,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("outputs/valuation"))
     args = parser.parse_args()
     torch.set_num_threads(2)
-    holdout = verified_holdout(args.data, args.models, args.config_dir)
+    holdout = verified_partition(args.data, args.models, args.config_dir)
     models = load_candidates(args.models)
     design = load_yaml(args.config_dir / "validation_design.yaml")
     criteria = load_yaml(args.config_dir / "validation_criteria.yaml")

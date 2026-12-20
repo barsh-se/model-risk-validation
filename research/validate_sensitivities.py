@@ -13,7 +13,7 @@ from derivatives_validation.sensitivity_validation import (
     evaluate_sensitivities,
     sensitivity_sample,
 )
-from research.validate_valuation import verified_holdout
+from research.validate_valuation import verified_partition
 
 
 def main() -> None:
@@ -24,7 +24,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("outputs/sensitivities"))
     args = parser.parse_args()
     torch.set_num_threads(2)
-    holdout = verified_holdout(args.data, args.models, args.config_dir)
+    holdout = verified_partition(args.data, args.models, args.config_dir)
     models = load_candidates(args.models)
     specification = load_yaml(args.config_dir / "sensitivity_specifications.yaml")
     criteria = load_yaml(args.config_dir / "validation_criteria.yaml")

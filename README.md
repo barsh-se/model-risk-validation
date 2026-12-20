@@ -79,6 +79,15 @@ python -m research.validate_robustness
 The command writes attribution, economic response, stress scenario, input-error
 and precision diagnostics to `outputs/robustness/`.
 
+Calibrate error intervals and assess financial materiality:
+
+```bash
+python -m research.validate_materiality
+```
+
+This reads the earlier validation summaries and writes uncertainty, fixed option
+book and risk register outputs to `outputs/materiality/`.
+
 ## Research protocol
 
 See [research design](docs/research_design.md) for the proposed numerical methodology,
@@ -101,3 +110,5 @@ The [sensitivity methodology](docs/sensitivity_methodology.md) defines the Greek
 and static hedge experiment.
 See [robustness methodology](docs/robustness_methodology.md) for the explanation
 and stress design.
+The [financial materiality](docs/financial_materiality.md) notes define the grouped
+interval calibration, fixed positions and model risk register.

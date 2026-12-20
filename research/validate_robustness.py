@@ -11,7 +11,7 @@ from derivatives_validation.data import generate_partition, load_yaml
 from derivatives_validation.estimation import load_candidates
 from derivatives_validation.explainability import evaluate_explanations
 from derivatives_validation.stress import evaluate_stress
-from research.validate_valuation import verified_holdout
+from research.validate_valuation import verified_partition
 
 
 def main() -> None:
@@ -23,7 +23,7 @@ def main() -> None:
     parser.add_argument("--skip-explanations", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(2)
-    holdout = verified_holdout(args.data, args.models, args.config_dir)
+    holdout = verified_partition(args.data, args.models, args.config_dir)
     train = pd.read_csv(args.data / "train.csv")
     models = load_candidates(args.models)
     bounds = load_yaml(args.config_dir / "market_parameters.yaml")

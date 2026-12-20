@@ -120,6 +120,15 @@ def noisy_inputs(frame: pd.DataFrame, noise: dict) -> pd.DataFrame:
     return out
 
 
+def scenario_frames(base: pd.DataFrame, specification: dict) -> list[pd.DataFrame]:
+    """Construct the configured, reference-checked scenario surfaces."""
+    tolerance = specification["quadrature_tolerance_spot"]
+    return [
+        stressed_reference(apply_scenario(base, entry), tolerance)
+        for entry in specification["scenarios"]
+    ]
+
+
 def evaluate_stress(
     models: dict[str, PricingModel],
     base: pd.DataFrame,
@@ -132,10 +141,7 @@ def evaluate_stress(
     accuracy, consistency, precision, seeds, predictions, reference_rows = [], [], [], [], [], []
     promoted = {name: double_precision_model(model) for name, model in models.items()}
     tolerance = specification["quadrature_tolerance_spot"]
-    stressed = [
-        stressed_reference(apply_scenario(base, entry), tolerance)
-        for entry in specification["scenarios"]
-    ]
+    stressed = scenario_frames(base, specification)
     true_base = stressed[0]
     noisy = noisy_inputs(true_base, specification["input_noise"])
     corrupted_reference = stressed_reference(noisy, tolerance)

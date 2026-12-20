@@ -1,0 +1,7 @@
+# Fixed signed quantity pattern, repeated independently across sampled markets.
+# Contract selection uses only group and contract identifiers.
+market_count: 8
+contracts_per_market: 4
+quantities: [40, -25, 15, -10]
+option_types: [call, put, put, call]
+contract_multiplier: 100
