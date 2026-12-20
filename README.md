@@ -52,6 +52,15 @@ python -m research.fit_models
 
 This saves fitted models and development diagnostics in `models/demo/`.
 
+Evaluate the frozen model artifacts and predefined financial restrictions:
+
+```bash
+python -m research.validate_valuation
+```
+
+The command verifies provenance, opens the holdout partition and writes valuation
+and financial consistency diagnostics to `outputs/valuation/`.
+
 ## Research protocol
 
 See [research design](docs/research_design.md) for the proposed numerical methodology,
@@ -68,3 +77,5 @@ See [data methodology](docs/data_methodology.md) and
 verification protocols.
 The [model specifications](docs/model_specifications.md) describe the estimation
 objectives and candidate architectures.
+See [validation methodology](docs/validation_methodology.md) and
+[acceptance criteria](docs/acceptance_criteria.md) for the financial evaluation rules.
