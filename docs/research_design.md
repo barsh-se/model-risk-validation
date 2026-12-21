@@ -77,8 +77,10 @@ relative to spot or gross notional to permit comparisons across contracts. For a
 tail and bias thresholds guard against occasional large errors and persistent misvaluation.
 The Greek tolerances limit risk sensitivity error in the units above. Stress tolerances
 allow greater error under extreme inputs and require clear escalation when breached.
-Calibrated coverage should approach 90%; a minimum of 85% flags undercoverage.
-A portfolio error above 0.5% of gross underlying notional triggers a materiality finding.
+Calibrated intervals target 90% simultaneous market-group coverage. Empirical
+coverage below 85% at the contract or market-group level flags undercoverage.
+An absolute net valuation discrepancy above 0.5% of initial gross underlying
+notional triggers a materiality finding.
 These limits are research assumptions and require desk-specific justification for operational use.
 
 ## 5. Implementation sequence

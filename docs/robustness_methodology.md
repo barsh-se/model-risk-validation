@@ -6,7 +6,7 @@ The explanation study uses spot-normalised call prices and nine input
 features. Select twelve holdout contracts from distinct market groups and
 six training contracts from distinct groups as the background distribution.
 The exact interventional SHAP calculation enumerates all 512 feature coalitions.
-For feature j, with N the full set of features,
+For feature $j$, with $N$ the full set of features and $\lvert N\rvert=9$,
 
 $$
 \phi_j=\sum_{A\subseteq N\setminus\{j\}}
@@ -14,7 +14,7 @@ $$
 \left[v(A\cup\{j\})-v(A)\right].
 $$
 
-Here v(A) is the mean candidate prediction with features in A fixed at the
+Here $v(A)$ is the mean candidate prediction with features in $A$ fixed at the
 explained observation and the remaining features sampled from the fixed
 background. Compute the same contributions with refined Heston prices.
 The difference measures attribution fidelity against the reference under
@@ -23,7 +23,8 @@ with unusual financial dependence. The resulting attribution depends on
 the selected background and does not imply a causal relationship.
 
 For neural models, integrated gradients use a straight path from the mean
-background to the explained point. For normalised price function f,
+background to the explained point. For normalised price function $f$, explained
+input $x$ and baseline $x'$,
 
 $$
 IG_j=(x_j-x'_j)\int_0^1
@@ -50,8 +51,9 @@ parameters. Spot shocks hold the absolute strike constant. The combined
 scenario shocks several market parameters simultaneously.
 
 Classify the resulting inputs by the declared training ranges. Any parameter
-outside its interval implies extrapolation. An input within 5% of either
-endpoint on at least one dimension belongs to the boundary region. Remaining
+outside its interval implies extrapolation. Within the declared ranges,
+an input within 5% of the interval width from either endpoint on at least
+one dimension belongs to the boundary region. Remaining
 inputs belong to the interpolation region. The stress sample includes
 fresh configurations drawn within the training domain.
 

@@ -2,7 +2,9 @@
 
 ## 1. Units and estimators
 
-Let V denote the currency price of one option. The project uses these sensitivities.
+Let $V$ denote the currency price of one option. Each partial derivative
+holds the other physical contract and market parameters fixed. The project
+uses these sensitivities.
 
 | Greek | Definition and units |
 |---|---|
@@ -15,7 +17,7 @@ Let V denote the currency price of one option. The project uses these sensitivit
 | Long-run vega | $0.01\,\partial V/\partial\sqrt{\theta}$ |
 | Mean reversion, vol of variance and correlation | Derivatives per unit of their respective Heston parameters |
 
-For independent finite differences, at physical parameter x with perturbation h,
+For independent finite differences, at physical parameter $x$ with perturbation $h$,
 
 $$
 V_x\approx\frac{V(x+h)-V(x-h)}{2h},
@@ -67,13 +69,18 @@ P^{ref}=V_H(S+\Delta S)-V_H(S)-\Delta_H\Delta S,
 P^{model}=V_H(S+\Delta S)-V_H(S)-\Delta_M\Delta S.
 $$
 
-The incremental P&L attributable to the sensitivity error is
+Here $V_H$ denotes the Heston reference and $\Delta_H$ and $\Delta_M$
+are the reference and candidate hedge ratios at the initial market. The
+incremental P&L attributable to the sensitivity error is
 
 $$
 P^{model}-P^{ref}=(\Delta_H-\Delta_M)\Delta S.
 $$
 
-The experiment holds maturity and all other Heston parameters fixed. A common
+Incremental loss is the negative of incremental P&L. The reported tail
+loss uses its empirical 95th percentile and the mean of losses at or above
+that percentile. The experiment holds maturity and all other Heston parameters
+fixed. A common
 grid contains positive and negative shocks of 2%, 5%, 10% and 15%. The loss tail
 summaries describe this equally weighted scenario grid per option. They do not
 estimate a probability distribution for realised trading losses. The difference

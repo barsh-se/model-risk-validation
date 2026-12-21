@@ -8,9 +8,9 @@ $$
 f(x)=C(S,K,T,r,q,v_0,\theta,\kappa,\xi,\rho)/S,
 $$
 
-where the feature vector contains relative strike $K/S$, maturity, the two rates
-and the five Heston variance and correlation parameters. This representation
-makes homogeneity structural and removes arbitrary currency scale. The pricing
+where $x=(K/S,T,r,q,v_0,\theta,\kappa,\xi,\rho)$ contains relative strike,
+maturity, the two rates and the five Heston variance and correlation parameters.
+This representation makes homogeneity structural and removes arbitrary currency scale. The pricing
 interface multiplies the prediction by spot, obtains puts from put-call parity and
 uses the exact intrinsic payoff at expiration.
 
@@ -56,8 +56,7 @@ The following errors use units of spot and reflect the saved model states.
 The residual specification has the smallest development error in this run.
 Its 17,345 parameters exceed the 9,025 parameters of the feedforward model.
 All neural fits reach the 120-epoch limit. The recorded development histories
-allow further analysis of the estimation process. The holdout study will
-evaluate frozen candidates using the independent partition.
+allow further analysis of the estimation process. The holdout study evaluates frozen candidates using the independent partition.
 
 ## Reproducible estimation
 

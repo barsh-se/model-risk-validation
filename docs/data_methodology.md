@@ -4,7 +4,8 @@
 
 The sampling intervals in `configs/market_parameters.yaml` describe plausible
 but deliberately broad input ranges. They include negative rates, positive and negative
-spot-variance correlation, and markets that violate the strict Feller condition.
+instantaneous return-variance shock correlation, and markets with a negative
+Feller margin.
 
 A scrambled Latin hypercube selects the eight market parameters. For each selected
 market, a separate two-dimensional Latin hypercube generates relative strike and maturity.
@@ -14,7 +15,8 @@ training and evaluation partitions. The absolute strike equals spot times relati
 The demo produces 4,096 training contracts, 768 development contracts, 768 calibration
 contracts, 1,024 holdout contracts and 1,024 confirmation contracts. The full profile
 increases each partition independently. Both profiles use separate reproducible seed streams.
-The stress sample will use another seed and separate parameter ranges.
+The stress sample uses another seed, fresh baseline parameter draws and explicit
+market shocks.
 
 The data generator calculates calls and puts in currency units and stores spot-normalised
 calls for model estimation. It records market and contract identifiers, raw parameter

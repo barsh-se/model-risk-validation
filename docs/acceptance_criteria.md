@@ -14,9 +14,14 @@ threshold of 0.0001 and a maximum material violation frequency of 1% to each
 restriction. The numerical violation rate uses a smaller tolerance and remains
 visible even when the material criterion passes.
 
-Later stages apply the predefined sensitivity, stress, coverage and aggregate
-materiality limits. Model decisions must reflect the intended use, uncertainty
-around the estimated errors and the severity of individual failures. An acceptance
+The sensitivity limits are Delta MAE 0.03, spot-scaled Gamma MAE 0.10 and
+spot-normalised Vega MAE per volatility percentage point 0.001. The stress
+limit is 0.025 for the 95th percentile of spot-normalised absolute errors.
+Calibrated intervals target 90% simultaneous market-group coverage and must
+achieve at least 85% empirical coverage at both the contract and market-group
+levels. The fixed-book limit is 0.005 for the absolute net valuation discrepancy
+divided by initial gross underlying notional. Model decisions must reflect
+the intended use, uncertainty around the estimated errors and the severity of individual failures. An acceptance
 table retains each breached criterion for inclusion in the risk register.
 
 These are illustrative tolerances for the controlled experiment. Operational limits

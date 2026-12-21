@@ -18,7 +18,11 @@ $$
 \sqrt{v_n^+\Delta t}(\rho Z_v+\sqrt{1-\rho^2}Z_\perp).
 $$
 
-The path estimate discounts the European payoff. Simulate pairs with opposite
+The independent innovations $Z_v$ and $Z_\perp$ are standard normal. The
+step size is $\Delta t=T/N$ for $N$ time steps. Full truncation uses the
+non-negative part of variance in both drift and diffusion terms while the
+Euler variance state itself can become negative. The path estimate discounts
+the European payoff. Simulate pairs with opposite
 normal shocks, then compute the mean and standard error from independent pair
 averages. The reported 95% interval measures Monte Carlo sampling error at a
 given time step. Time discretisation adds bias that the interval alone cannot

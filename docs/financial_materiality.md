@@ -8,8 +8,9 @@ A second disagreement measure uses predictions from the ridge, gradient
 boosted, feedforward and residual candidates. Both measures may miss common
 bias across estimators.
 
-On the independent calibration partition, for absolute normalised error
-$e_i$ and a positive scale $s_i$, form scores $e_i/s_i$. Compare three scales:
+On the independent calibration partition, let $e_i=\hat V_i-V_i$ be the
+signed monetary price error and $s_i>0$ the scale. Form scores
+$\lvert e_i\rvert/(S_i s_i)$. Compare three scales:
 a constant of one, ensemble standard deviation and cross-candidate standard
 deviation. The latter two scales have a small positive floor.
 
@@ -20,7 +21,8 @@ A_g=\max_{i\in g}\frac{|\hat V_i-V_i|/S_i}{s_i}.
 $$
 
 The multiplier is the order statistic at rank
-$\lceil(G+1)(1-\alpha)\rceil$ among the G calibration market maxima. The resulting normalised
+$\lceil(G+1)(1-\alpha)\rceil$ among the $G$ calibration market maxima, where
+$\alpha=1-0.90$ is the nominal miscoverage level. The resulting normalised
 interval has centre equal to the ensemble prediction and half-width equal
 to the multiplier times the selected scale. Under exchangeable groups,
 this maximum-score construction targets simultaneous coverage over contracts
@@ -50,9 +52,9 @@ E_{net}=\sum_i n_i m_i e_i,\qquad
 E_{gross}=\sum_i |n_i m_i e_i|.
 $$
 
-The cancellation fraction is $1-|E_{net}|/E_{gross}$, with zero assigned when
+The cancellation fraction is $1-\lvert E_{net}\rvert/E_{gross}$, with zero assigned when
 gross discrepancy is zero. Gross underlying notional equals
-$\sum_i |n_i m_i| S_i$, based on initial spot. Normalise materiality by that
+$\sum_i \lvert n_i m_i\rvert S_i$, based on initial spot. Normalise materiality by that
 fixed denominator across scenarios. The denominator measures underlying
 notional beyond the option premium.
 
@@ -62,7 +64,8 @@ position units. Vega, Theta, Rho and Heston parameter sensitivities retain their
 defined currency units. Report both signed aggregate differences and the gross
 sum of absolute position exposure errors to reveal cancellation.
 
-For scenario s, the candidate P&L error is
+For scenario $s$, with superscript $0$ denoting the initial market,
+the candidate P&L error is
 
 $$
 \sum_i n_i m_i
@@ -141,5 +144,5 @@ the residual model still has other valuation and sensitivity failures.
 
 The initial register contains 27 open findings across valuation accuracy,
 financial consistency, financial sensitivities, stress, uncertainty
-and materiality. The next stage will assess remediation on the separate
-confirmation partition.
+and materiality. The remediation study assesses revised models on the separate confirmation
+partition.

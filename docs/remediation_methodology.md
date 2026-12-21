@@ -8,7 +8,8 @@ It also produces negative option values and material lower-bound and
 monotonicity violations. Use the fitted residual state as the starting point
 for two matched continuation experiments.
 
-Let $m=K/S$ and $f=C/S$. The dimensionless bounds satisfy
+Let $m=K/S$ and $f=C/S$. Subscripts of $f$ denote partial derivatives
+with the other normalised inputs held constant. The dimensionless call bounds are
 
 $$
 \max(e^{-qT}-me^{-rT},0)\le f\le e^{-qT}.
@@ -126,13 +127,15 @@ of complete market groups. Their mean normalised widths are 0.024428,
 scenario P&L error is approximately 25,835 currency units, compared with
 27,735 for the original and 17,770 for the price-only continuation.
 
-The local timing experiment measures approximately 191.6 microseconds
-per contract for Heston and 1.35 microseconds for the constrained network
+The local timing experiment measures approximately 187.68 microseconds
+per contract for Heston and 1.44 microseconds for the constrained network
 at batch size 1,024. The original and revised residual architectures
 share the same inference structure. These timings provide evidence of
 batched computational efficiency on the tested hardware.
 
-The confirmation register marks the original residual valuation criterion
-as met, financial consistency as partially mitigated, and sensitivity and
-stress findings as open. The constrained model remains unsuitable for
+The confirmation register marks the original residual valuation finding as
+remediated because the constrained continuation passes all six valuation
+criteria. The original residual still fails two of those criteria on
+confirmation. Financial consistency is partially mitigated, while sensitivity
+and stress findings remain open. The constrained model remains unsuitable for
 unrestricted valuation and risk calculation under the predefined criteria.

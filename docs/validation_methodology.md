@@ -13,8 +13,16 @@ $$
 e_i=\hat V_i-V_i,\qquad \tilde e_i=e_i/S_i.
 $$
 
-The tables report mean absolute, root mean squared, median absolute, maximum absolute,
-mean signed, 95th and 99th percentile absolute errors in currency and spot units.
+For $n$ contracts and errors $a_i$ in either unit system, the principal metrics are
+
+$$
+\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}|a_i|,\qquad
+\mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}a_i^2},\qquad
+\mathrm{Bias}=\frac{1}{n}\sum_{i=1}^{n}a_i.
+$$
+
+The tables also report median, maximum, 95th and 99th percentiles of absolute
+errors in currency and spot units.
 Price normalisation permits comparisons across different spot levels.
 
 For the bootstrap intervals, resample market identifiers with replacement and retain all
@@ -30,15 +38,16 @@ variance boundary criterion. Report contract and market counts for each bucket.
 ## 2. Financial consistency
 
 For each contract, vary spot and strike individually by plus and minus 2% with the
-other inputs held constant. For calls, the inequalities are
+other inputs held constant. Write $h_S=0.02S$ and $h_K=0.02K$. For calls,
+the inequalities are
 
 $$
-C(S-h,K)\le C(S,K)\le C(S+h,K),
-\quad C(S,K-h)\ge C(S,K)\ge C(S,K+h),
+C(S-h_S,K)\le C(S,K)\le C(S+h_S,K),
+\quad C(S,K-h_K)\ge C(S,K)\ge C(S,K+h_K),
 $$
 
 $$
-C(S,K-h)-2C(S,K)+C(S,K+h)\ge0.
+C(S,K-h_K)-2C(S,K)+C(S,K+h_K)\ge0.
 $$
 
 Put inequalities have the opposite monotonic directions and the same convexity
@@ -96,6 +105,6 @@ strike convexity violations on 45.80% of calls under the stated butterfly
 perturbation. Each of these frequencies exceeds the predefined 1% limit.
 
 The holdout evidence identifies shortcomings in the pricing surfaces even
-where the aggregate errors are comparatively small. The later sensitivity
-and remediation experiments will test the financial consequences and whether
+where the aggregate errors are comparatively small. The sensitivity
+and remediation experiments test the financial consequences and whether
 financially motivated restrictions reduce these failures on fresh data.
