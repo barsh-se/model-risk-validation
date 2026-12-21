@@ -10,6 +10,7 @@ from threadpoolctl import threadpool_limits
 from derivatives_validation.data import generate_partition, load_yaml
 from derivatives_validation.estimation import load_candidates
 from derivatives_validation.explainability import evaluate_explanations
+from derivatives_validation.provenance import write_stage_manifest
 from derivatives_validation.stress import evaluate_stress
 from research.validate_valuation import verified_partition
 
@@ -43,6 +44,7 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(args.output / f"{name}.csv", index=False)
+    write_stage_manifest(args.output, args.data, args.models, args.config_dir, list(tables))
     print(tables["stress_accuracy"].query("regime == 'all' and option_type == 'call'")[
         ["scenario", "model", "mae_spot", "p95_absolute_spot", "passed_stress_p95"]
     ].to_string(index=False))

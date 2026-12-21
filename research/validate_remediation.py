@@ -18,6 +18,7 @@ from derivatives_validation.data import generate_partition, load_yaml
 from derivatives_validation.estimation import load_candidates, save_neural
 from derivatives_validation.hedging import delta_hedging_experiment
 from derivatives_validation.materiality import evaluate_materiality, fixed_option_book
+from derivatives_validation.provenance import verify_stage_manifest, write_stage_manifest
 from derivatives_validation.remediation import fit_remediation, inference_efficiency
 from derivatives_validation.sensitivity_validation import evaluate_sensitivities, sensitivity_sample
 from derivatives_validation.stress import evaluate_stress, scenario_frames
@@ -112,14 +113,23 @@ def main() -> None:
         )
     decisions = confirmation_decisions(tables)
     tables["confirmation_decisions"] = decisions
+    verify_stage_manifest(
+        args.prior_outputs / "materiality", args.data, args.models, args.config_dir
+    )
     register = pd.read_csv(args.prior_outputs / "materiality/model_risk_register.csv")
     tables["remediated_risk_register"] = remediation_status(register, decisions)
     tables["remediation_training_history"] = fitted.training_history
     tables["remediation_estimation_summary"] = fitted.estimation_summary
     args.output.mkdir(parents=True, exist_ok=True)
+    written = []
     for name, table in tables.items():
         if not table.empty:
             table.to_csv(args.output / f"{name}.csv", index=False)
+            written.append(name)
+    write_stage_manifest(
+        args.output, args.data, args.models, args.config_dir, written,
+        remediated=args.remediated_models,
+    )
     print(decisions.to_string(index=False))
     print(tables["valuation_accuracy"].query("option_type == 'call'")[
         ["model", "mae_spot", "p95_absolute_spot", "mean_signed_spot"]

@@ -43,3 +43,16 @@ The intervals across time grids and option types share simulation seeds, so thei
 coverage observations are dependent.
 
 See the generated `numerical_benchmarks.csv` for the measured comparisons.
+
+## QuantLib comparison
+
+The optional reference extra adds a separate implementation of the analytic
+Heston engine. The benchmark uses a fixed evaluation date and Actual/365
+day count, rounds each maturity to the nearest calendar day and passes the
+matched year fraction to the local adaptive integration. This isolates
+implementation disagreement from day-count differences.
+
+In the demo with QuantLib 1.44.1, all six call and put comparisons met the
+normalised numerical tolerance. The largest price difference divided by
+spot was approximately 9.67e-12. The matched contract values appear in
+`results/data/quantlib_benchmarks.csv`.

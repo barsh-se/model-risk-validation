@@ -11,6 +11,7 @@ from derivatives_validation.data import generate_partition, load_yaml
 from derivatives_validation.estimation import load_candidates
 from derivatives_validation.materiality import evaluate_materiality, fixed_option_book
 from derivatives_validation.model_risk import risk_register
+from derivatives_validation.provenance import verify_stage_manifest, write_stage_manifest
 from derivatives_validation.stress import parameter_regime, scenario_frames
 from derivatives_validation.uncertainty import evaluate_uncertainty
 from research.validate_valuation import verified_partition
@@ -54,6 +55,8 @@ def main() -> None:
         )
         tables.update(evaluate_materiality(models, book, stress, sensitivity, criteria))
     prior = args.prior_outputs
+    for stage in ("valuation", "sensitivities", "robustness"):
+        verify_stage_manifest(prior / stage, args.data, args.models, args.config_dir)
     tables["model_risk_register"] = risk_register(
         pd.read_csv(prior / "valuation/valuation_acceptance.csv"),
         pd.read_csv(prior / "sensitivities/sensitivity_acceptance.csv"),
@@ -65,6 +68,7 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(args.output / f"{name}.csv", index=False)
+    write_stage_manifest(args.output, args.data, args.models, args.config_dir, list(tables))
     print(tables["uncertainty_coverage"].query("regime == 'all'")[
         ["scenario", "method", "contract_coverage", "market_group_coverage",
          "mean_interval_width_spot"]

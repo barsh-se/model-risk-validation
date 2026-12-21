@@ -1,0 +1,4 @@
+model,half_width_spot,calibration_markets,nominal_coverage
+residual,0.01221383315514753,96,0.9
+unconstrained_refit,0.009987384920339031,96,0.9
+constrained,0.010261131722716164,96,0.9

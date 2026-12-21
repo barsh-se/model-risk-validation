@@ -50,3 +50,59 @@ def benchmark_table(specification: dict) -> pd.DataFrame:
                     }
                 )
     return pd.DataFrame(rows)
+
+
+def quantlib_comparison(specification: dict) -> pd.DataFrame:
+    """Compare Heston prices with a separate analytic engine at identical day counts."""
+    try:
+        import QuantLib as ql
+    except ImportError as error:
+        raise ImportError("Install the reference extra to run the QuantLib comparison.") from error
+
+    today = ql.Date(15, ql.January, 2020)
+    day_count = ql.Actual365Fixed()
+    settings = ql.Settings.instance()
+    previous_date = settings.evaluationDate
+    rows = []
+    try:
+        settings.evaluationDate = today
+        for entry in specification["cases"]:
+            values = dict(entry)
+            name = values.pop("name")
+            strike = values.pop("strike")
+            requested_maturity = values.pop("maturity")
+            market = MarketState(**values)
+            days = max(1, round(365 * requested_maturity))
+            expiry = today + days
+            maturity = day_count.yearFraction(today, expiry)
+            rate = ql.YieldTermStructureHandle(
+                ql.FlatForward(today, market.rate, day_count, ql.Continuous)
+            )
+            dividend = ql.YieldTermStructureHandle(
+                ql.FlatForward(today, market.dividend, day_count, ql.Continuous)
+            )
+            spot = ql.QuoteHandle(ql.SimpleQuote(market.spot))
+            process = ql.HestonProcess(
+                rate, dividend, spot, market.initial_variance, market.mean_reversion,
+                market.long_run_variance, market.vol_of_variance, market.correlation,
+            )
+            engine = ql.AnalyticHestonEngine(ql.HestonModel(process), 192)
+            for side, kind in (("call", ql.Option.Call), ("put", ql.Option.Put)):
+                contract = ql.VanillaOption(
+                    ql.PlainVanillaPayoff(kind, strike), ql.EuropeanExercise(expiry)
+                )
+                contract.setPricingEngine(engine)
+                independent = contract.NPV()
+                own = heston_price(EuropeanOption(strike, maturity, side), market, adaptive=True)
+                error_spot = abs(independent - own) / market.spot
+                rows.append({
+                    "case": name, "option_type": side, "maturity_days": days,
+                    "matched_maturity_years": maturity, "quantlib_price": independent,
+                    "heston_adaptive_price": own, "absolute_error_spot": error_spot,
+                    "within_tolerance": error_spot
+                    <= specification["quadrature"]["tolerance_spot_normalised"],
+                    "quantlib_version": ql.__version__,
+                })
+    finally:
+        settings.evaluationDate = previous_date
+    return pd.DataFrame(rows)

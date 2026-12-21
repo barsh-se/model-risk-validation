@@ -1,0 +1,4 @@
+method,multiplier,nominal_coverage,calibration_markets
+constant_width,0.014259551206531301,0.9,96
+ensemble_scaled,16.762677808078717,0.9,96
+model_disagreement_scaled,3.4000948468894494,0.9,96

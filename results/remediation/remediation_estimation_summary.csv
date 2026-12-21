@@ -1,0 +1,3 @@
+model,selected_epoch,development_objective,additional_fit_seconds,supervised_train_contracts,supervised_development_contracts
+unconstrained_refit,59,1.0261036550218705e-05,9.776240563995088,512,96
+constrained,58,4.151080793235451e-05,9.817198910997831,512,96

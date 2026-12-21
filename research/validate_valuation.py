@@ -11,6 +11,7 @@ from threadpoolctl import threadpool_limits
 
 from derivatives_validation.data import load_yaml
 from derivatives_validation.estimation import load_candidates
+from derivatives_validation.provenance import write_stage_manifest
 from derivatives_validation.validation import evaluate_valuation
 
 
@@ -58,19 +59,7 @@ def main() -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         table.to_csv(args.output / f"{name}.csv", index=False)
-    manifest = {
-        "data_manifest_sha256": hashlib.sha256(
-            (args.data / "manifest.json").read_bytes()
-        ).hexdigest(),
-        "model_manifest_sha256": hashlib.sha256(
-            (args.models / "manifest.json").read_bytes()
-        ).hexdigest(),
-        "design": design,
-        "criteria": criteria,
-    }
-    (args.output / "manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
-    )
+    write_stage_manifest(args.output, args.data, args.models, args.config_dir, list(tables))
     metric_columns = [
         "model", "option_type", "mae_spot", "rmse_spot", "p95_absolute_spot", "mean_signed_spot"
     ]

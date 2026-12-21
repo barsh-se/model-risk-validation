@@ -1,0 +1,15 @@
+scenario,contracts,max_reference_rule_difference,adaptive_fallbacks,interpolation_contracts,boundary_contracts,extrapolation_contracts
+fresh_training_domain,256,5.393040148754254e-14,0,109,147,0
+spot_down_30,256,5.3537078027470315e-14,0,36,55,165
+spot_up_30,256,6.319503834346222e-14,0,59,67,130
+volatility_shock,256,8.159347279743976e-14,0,27,37,192
+rates_up_300bp,256,5.342814876640386e-14,0,79,101,76
+rates_down_400bp,256,5.302164777511494e-14,0,72,80,104
+correlation_minus_098,256,6.120874115960081e-11,0,0,0,256
+correlation_plus_095,256,2.1671684470455378e-13,0,0,0,256
+short_maturity_boundary,256,1.7120414375408797e-12,0,0,256,0
+short_maturity_extrapolation,256,1.6737463811222047e-11,0,0,0,256
+deep_in_the_money,256,1.1157080270798794e-13,0,0,0,256
+deep_out_of_the_money,256,3.972180074529667e-14,0,0,0,256
+variance_parameter_uncertainty,256,8.688588751298871e-12,0,0,0,256
+combined_equity_volatility_shock,256,2.1102405833546903e-13,0,0,0,256
