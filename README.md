@@ -11,6 +11,55 @@ Five baseline candidates and a financially constrained neural continuation form
 the comparison. Numerical and financial acceptance criteria precede evaluation
 on the corresponding independent partitions.
 
+## Quick start
+
+The [validation report](reports/model_validation_report.md) and [published results](results/)
+are available directly in the repository. To reproduce the experiments, use Python
+3.10, 3.11 or 3.12 (3.12 recommended) and run the following from your terminal.
+Access to the repository requires an authorised GitHub account. The demo below
+saves its report and results locally under `outputs/my_run/`.
+
+```bash
+git clone https://github.com/barsh-se/model-risk-validation.git
+cd model-risk-validation
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m pytest
+python -m ruff check .
+python -m research.run_research --profile demo \
+  --output outputs/my_run/results --reports outputs/my_run/reports
+```
+
+The demo requires no API keys, market-data subscriptions or GPU. The verified
+demo run with QuantLib took approximately three minutes on an Intel MacBook Pro.
+The runtime varies with hardware and the Python environment. On completion,
+the terminal prints the output locations and elapsed time. For example, a local
+run might print the following.
+
+```text
+Saved research evidence to outputs/my_run/results and outputs/my_run/reports/model_validation_report.md
+Research completed in 164.0 seconds.
+```
+
+Open `outputs/my_run/results/summary.csv` for the baseline metrics and
+`outputs/my_run/reports/model_validation_report.md` for the interpretation.
+The corresponding [published summary](results/summary.csv) and
+[published report](reports/model_validation_report.md) remain available for
+comparison. Omitting the output and report arguments regenerates the committed
+`results/` and `reports/` directories.
+
+For the additional independent QuantLib benchmark included in the published
+demo, install the reference extra and enable the flag on the local run.
+
+```bash
+python -m pip install -e ".[dev,reference]"
+python -m research.run_research --profile demo --quantlib \
+  --output outputs/my_run/results --reports outputs/my_run/reports
+```
+
 ## Financial specification
 
 Under the risk-neutral measure, spot and instantaneous variance follow
@@ -82,29 +131,26 @@ financial assessment, numerical benchmarks and principal limitations in full.
 The [updated model risk register](results/remediation/remediated_risk_register.csv)
 records the specific findings and remediation status.
 
-## Setup and execution
+## Recommended reading order
 
-From the repository root, use Python 3.10, 3.11 or 3.12.
+| Order | File | Focus |
+|---:|---|---|
+| 1 | [Validation report](reports/model_validation_report.md) | Financial motivation, results and conclusions |
+| 2 | [Mathematical foundations](docs/mathematical_foundations.md) | Heston pricing and numerical methods |
+| 3 | [Model specifications](docs/model_specifications.md) | Candidate architectures and estimation |
+| 4 | [Acceptance criteria](docs/acceptance_criteria.md) | Predefined financial tolerances |
+| 5 | [Baseline summary](results/summary.csv) | Independent holdout comparison |
+| 6 | [Confirmation summary](results/confirmation_summary.csv) | Original and remediated model comparison |
+| 7 | [Updated model risk register](results/remediation/remediated_risk_register.csv) | Remaining findings and their financial implications |
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e ".[dev,reference]"
-python -m pytest
-python -m ruff check .
-python -m research.run_research --profile demo --quantlib
-```
-
-The core project runs with `pip install -e ".[dev]"` and the research command
-without the optional `--quantlib` flag. The demo uses CPU estimation and
-takes a few minutes on a laptop. QuantLib provides an additional independent
-implementation comparison.
+## Running individual stages
 
 The batch command executes the stages in chronological order, saves local
 datasets and model artifacts, verifies the provenance of each stage and
-regenerates the committed research tables and figures. To run the individual
-stages from the root:
+regenerates the research tables and figures. Run the individual stages from
+the repository root to inspect intermediate calculations. The following
+sequence includes the optional QuantLib comparison (omit `--quantlib` if
+you installed only the core dependencies).
 
 ```bash
 python -m research.generate_data --profile demo --quantlib
@@ -117,7 +163,7 @@ python -m research.validate_remediation
 python -m research.report_results
 ```
 
-For a larger estimation sample, run the full profile in separate local directories:
+For a larger estimation sample, run the full profile in separate local directories.
 
 ```bash
 python -m research.run_research --profile full --quantlib \
@@ -129,6 +175,28 @@ The Python notebooks in `research/` cover reference pricing, independent
 validation and confirmation. Generate the demo artifacts first, install
 `pip install -e ".[notebooks]"`, and open the notebooks with the project interpreter
 in Cursor or Jupyter.
+
+## Repository structure
+
+```text
+model-risk-validation/
+├── README.md                  # Research overview and execution instructions
+├── pyproject.toml             # Package and dependency configuration
+├── Makefile                   # Common development commands
+├── .github/workflows/         # Automated linting and testing
+├── configs/                   # Market ranges, model specifications and criteria
+├── data/                      # Reference data documentation and generated data
+├── docs/                      # Mathematics, methods and limitations
+├── src/derivatives_validation/ # Financial models and validation functions
+├── research/                  # Executable stages and notebooks
+├── results/                   # Published numerical evidence and figures
+├── reports/                   # Formal model validation report
+└── tests/                     # Software and financial implementation tests
+```
+
+The first run creates `data/generated/`, `models/` and `outputs/`.
+These local directories contain the full datasets, fitted weights and detailed
+diagnostics needed to reproduce the compact published evidence.
 
 ## Package map
 
@@ -172,6 +240,17 @@ Git tracks the compact research evidence and the run manifest. Generated
 contract-level datasets, detailed local predictions and fitted weights remain
 in ignored directories. Package versions, configuration hashes, data hashes,
 artifact checksums and stage hashes enter the run manifest.
+
+## Troubleshooting
+
+| Issue | Resolution |
+|---|---|
+| Unsupported Python version | Run `python3 --version` and create the environment using Python 3.10, 3.11 or 3.12. |
+| Python cannot import the package, pytest or Ruff | Activate `.venv` and run `python -m pip install -e ".[dev]"`. Use `python -m pytest` and `python -m ruff check .` to select the project's interpreter. |
+| Configuration or data file is missing | Run `pwd` and confirm that the repository root contains `pyproject.toml` and `configs/`. Execute the Quick start research command or follow the individual stages in order. |
+| QuantLib import fails | Install the reference extra using `python -m pip install -e ".[dev,reference]"` or run the demo without the optional flag. |
+| A data or model checksum fails | Regenerate the complete demo after changing a configuration or model artifact. The checksum checks prevent accidental comparison of results from different runs. |
+| The notebook cannot locate model artifacts | Complete the demo run first and select the project's `.venv` interpreter in Cursor or Jupyter. |
 
 ## Methodology and limitations
 
