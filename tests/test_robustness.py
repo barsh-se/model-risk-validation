@@ -4,7 +4,11 @@ import numpy as np
 import torch
 
 from derivatives_validation.data import generate_partition, load_yaml
-from derivatives_validation.explainability import exact_shap, integrated_gradients
+from derivatives_validation.explainability import (
+    evaluate_explanations,
+    exact_shap,
+    integrated_gradients,
+)
 from derivatives_validation.models import INPUT_FIELDS, NeuralEnsemble, NeuralPricer, pricing_inputs
 from derivatives_validation.stress import apply_scenario, evaluate_stress, parameter_regime
 
@@ -61,3 +65,23 @@ def test_stress_outputs_with_small_fixture():
     assert len(tables["stress_predictions"]) == 4 * len(base)
     assert len(tables["stress_seed_stability"]) == 4
     assert len(tables["input_noise"]) == 2
+
+
+def test_explanation_workflow_returns_reference_contributions():
+    torch.set_num_threads(1)
+    torch.manual_seed(7)
+    bounds = load_yaml(CONFIG / "market_parameters.yaml")
+    train = generate_partition(bounds, "train", 3, 2, 120)
+    holdout = generate_partition(bounds, "holdout", 3, 2, 121)
+    model = NeuralPricer(6, 2)
+    model.set_scaling(pricing_inputs(train))
+    config = load_yaml(CONFIG / "explainability_specifications.yaml")
+    config.update({
+        "explanation_contracts": 2, "background_contracts": 2,
+        "response_background": 2, "partial_dependence_points": 3,
+    })
+    result = evaluate_explanations({"neural": model}, train, holdout, bounds, config)
+    assert len(result["shap_attributions"]) == 2 * len(INPUT_FIELDS)
+    assert result["explanation_stability"]["completeness_error"].abs().max() < 1e-10
+    assert len(result["economic_response_summary"]) == len(INPUT_FIELDS)
+    assert len(result["partial_dependence"]) == 3 * len(INPUT_FIELDS)

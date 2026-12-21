@@ -88,6 +88,16 @@ python -m research.validate_materiality
 This reads the earlier validation summaries and writes uncertainty, fixed option
 book and risk register outputs to `outputs/materiality/`.
 
+Fit financially constrained and matched continuation models, then evaluate
+their reliability on fresh confirmation data:
+
+```bash
+python -m research.validate_remediation
+```
+
+This records constrained estimation, confirmation, timing and updated findings
+under `outputs/remediation/`.
+
 ## Research protocol
 
 See [research design](docs/research_design.md) for the proposed numerical methodology,
@@ -112,3 +122,5 @@ See [robustness methodology](docs/robustness_methodology.md) for the explanation
 and stress design.
 The [financial materiality](docs/financial_materiality.md) notes define the grouped
 interval calibration, fixed positions and model risk register.
+See [remediation methodology](docs/remediation_methodology.md) for the augmented
+loss and confirmation protocol.

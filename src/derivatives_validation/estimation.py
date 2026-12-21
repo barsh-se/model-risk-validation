@@ -167,7 +167,8 @@ def fit_candidates(
     return FittedCandidates(candidates, pd.DataFrame(traces), pd.DataFrame(metrics), specifications)
 
 
-def _save_neural(model: NeuralPricer, path: Path) -> None:
+def save_neural(model: NeuralPricer, path: Path) -> None:
+    """Store architecture and fitted tensors for a locally estimated network."""
     torch.save(
         {
             "width": model.width, "depth": model.depth, "residual": model.residual,
@@ -177,7 +178,8 @@ def _save_neural(model: NeuralPricer, path: Path) -> None:
     )
 
 
-def _load_neural(path: Path) -> NeuralPricer:
+def load_neural(path: Path) -> NeuralPricer:
+    """Restore a saved neural architecture and its tensor state."""
     state = torch.load(path, map_location="cpu", weights_only=True)
     model = NeuralPricer(state["width"], state["depth"], residual=state["residual"])
     model.load_state_dict(state["state_dict"])
@@ -194,12 +196,12 @@ def save_candidates(fitted: FittedCandidates, destination: Path, data_hashes: di
         joblib.dump(fitted.models[name], destination / filename)
         filenames.append(filename)
     residual = fitted.models["residual"]
-    _save_neural(residual, destination / "residual.pt")
+    save_neural(residual, destination / "residual.pt")
     filenames.append("residual.pt")
     ensemble = fitted.models["ensemble"]
     for index, member in enumerate(ensemble.members):
         filename = f"feedforward_{index}.pt"
-        _save_neural(member, destination / filename)
+        save_neural(member, destination / filename)
         filenames.append(filename)
     fitted.histories.to_csv(destination / "training_history.csv", index=False)
     fitted.development.to_csv(destination / "development_metrics.csv", index=False)
@@ -227,7 +229,7 @@ def load_candidates(destination: Path) -> dict[str, PricingModel]:
         if hashlib.sha256((destination / filename).read_bytes()).hexdigest() != checksum:
             raise ValueError(f"Model artifact checksum mismatch: {filename}.")
     members = [
-        _load_neural(destination / f"feedforward_{index}.pt")
+        load_neural(destination / f"feedforward_{index}.pt")
         for index in range(metadata["ensemble_members"])
     ]
     return {
@@ -235,5 +237,5 @@ def load_candidates(destination: Path) -> dict[str, PricingModel]:
         "gradient_boosted": joblib.load(destination / "gradient_boosted.joblib"),
         "feedforward": members[0],
         "ensemble": NeuralEnsemble(members),
-        "residual": _load_neural(destination / "residual.pt"),
+        "residual": load_neural(destination / "residual.pt"),
     }

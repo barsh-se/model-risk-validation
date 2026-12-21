@@ -1,0 +1,12 @@
+# Frozen continuation protocol before opening the confirmation partition.
+base_candidate: residual
+seed: 5101
+learning_rate_multiplier: 0.25
+development_derivative_sample_size: 96
+sensitivity_component_weights: {delta: 1.0, gamma: 0.01, vega: 100.0}
+confirmation_stress_seed: 1115
+confirmation_book_seed: 1116
+timing:
+  repeats: 5
+  batch_sizes: [1, 128, 1024]
+  seed: 1117
