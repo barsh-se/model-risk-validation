@@ -8,11 +8,11 @@ six training contracts from distinct groups as the background distribution.
 The exact interventional SHAP calculation enumerates all 512 feature coalitions.
 For feature j, with N the full set of features,
 
-\[
+$$
 \phi_j=\sum_{A\subseteq N\setminus\{j\}}
 \frac{|A|!(|N|-|A|-1)!}{|N|!}
 \left[v(A\cup\{j\})-v(A)\right].
-\]
+$$
 
 Here v(A) is the mean candidate prediction with features in A fixed at the
 explained observation and the remaining features sampled from the fixed
@@ -25,10 +25,10 @@ the selected background and does not imply a causal relationship.
 For neural models, integrated gradients use a straight path from the mean
 background to the explained point. For normalised price function f,
 
-\[
+$$
 IG_j=(x_j-x'_j)\int_0^1
 \partial_j f(x'+a(x-x'))\,da.
-\]
+$$
 
 A Gauss-Legendre rule integrates the derivatives. Record completeness error
 relative to the prediction change. Compare local slopes calculated by

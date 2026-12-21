@@ -9,18 +9,18 @@ boosted, feedforward and residual candidates. Both measures may miss common
 bias across estimators.
 
 On the independent calibration partition, for absolute normalised error
-(e_i) and a positive scale (s_i), form scores (e_i/s_i). Compare three scales:
+$e_i$ and a positive scale $s_i$, form scores $e_i/s_i$. Compare three scales:
 a constant of one, ensemble standard deviation and cross-candidate standard
 deviation. The latter two scales have a small positive floor.
 
 For each market group g, use its maximum score
 
-\[
+$$
 A_g=\max_{i\in g}\frac{|\hat V_i-V_i|/S_i}{s_i}.
-\]
+$$
 
 The multiplier is the order statistic at rank
-(⌈(G+1)(1−α)⌉) among the G calibration market maxima. The resulting normalised
+$\lceil(G+1)(1-\alpha)\rceil$ among the G calibration market maxima. The resulting normalised
 interval has centre equal to the ensemble prediction and half-width equal
 to the multiplier times the selected scale. Under exchangeable groups,
 this maximum-score construction targets simultaneous coverage over contracts
@@ -43,31 +43,31 @@ contracts per market by identifier. Assign signed contract quantities
 These rules are independent of observed model errors. The experiment contains
 32 fixed positions and uses one currency throughout.
 
-For quantity (n_i), contract multiplier (m_i) and valuation error (e_i),
+For quantity $n_i$, contract multiplier $m_i$ and valuation error $e_i$,
 
-\[
+$$
 E_{net}=\sum_i n_i m_i e_i,\qquad
 E_{gross}=\sum_i |n_i m_i e_i|.
-\]
+$$
 
-The cancellation fraction is (1−|E_net|/E_gross), with zero assigned when
+The cancellation fraction is $1-|E_{net}|/E_{gross}$, with zero assigned when
 gross discrepancy is zero. Gross underlying notional equals
-(Σ_i |n_i m_i| S_i), based on initial spot. Normalise materiality by that
+$\sum_i |n_i m_i| S_i$, based on initial spot. Normalise materiality by that
 fixed denominator across scenarios. The denominator measures underlying
 notional beyond the option premium.
 
 For a common proportional spot movement, aggregate first-order and second-order
-exposures using cash Delta (SΔ) and cash Gamma (S²Γ), each multiplied by signed
+exposures using cash Delta $S\Delta$ and cash Gamma $S^2\Gamma$, each multiplied by signed
 position units. Vega, Theta, Rho and Heston parameter sensitivities retain their
 defined currency units. Report both signed aggregate differences and the gross
 sum of absolute position exposure errors to reveal cancellation.
 
 For scenario s, the candidate P&L error is
 
-\[
+$$
 \sum_i n_i m_i
 \left[(\hat V_i^s-\hat V_i^0)-(V_{H,i}^s-V_{H,i}^0)\right].
-\]
+$$
 
 This compares repricing of unchanged positions from the same starting market.
 It isolates valuation approximation risk without allocation or investment

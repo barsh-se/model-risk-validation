@@ -8,35 +8,35 @@ It also produces negative option values and material lower-bound and
 monotonicity violations. Use the fitted residual state as the starting point
 for two matched continuation experiments.
 
-Let (m=K/S) and (f=C/S). The dimensionless bounds satisfy
+Let $m=K/S$ and $f=C/S$. The dimensionless bounds satisfy
 
-\[
+$$
 \max(e^{-qT}-me^{-rT},0)\le f\le e^{-qT}.
-\]
+$$
 
 The monetary call Delta, spot-scaled Gamma and normalised Vega follow by
 the chain rule:
 
-\[
+$$
 \Delta=f-mf_m,\quad S\Gamma=m^2 f_{mm},
 \quad \frac{\mathrm{Vega}}{S}=0.02\sqrt{v_0}\,f_{v_0}.
-\]
+$$
 
 The monotonicity penalty enforces the call Delta interval
-([0,e^{-qT}]) and relative strike slope interval ([-e^{-rT},0]).
+$[0,e^{-qT}]$ and relative strike slope interval $[-e^{-rT},0]$.
 These inequalities also protect the corresponding parity-derived put
 monotonicity. Penalise negative spot-scaled Gamma to encourage strike
 convexity. Square each positive distance from the financial restriction.
 
 The estimation loss is
 
-\[
+$$
 \mathcal L=\mathcal L_{\mathrm{valuation}}+
 2\mathcal L_{\mathrm{bounds}}+
 0.1\mathcal L_{\mathrm{monotonicity}}+
 0.05\mathcal L_{\mathrm{convexity}}+
 0.05\mathcal L_{\mathrm{sensitivities}}.
-\]
+$$
 
 The sensitivity term combines squared errors in Delta, scaled Gamma and
 normalised Vega using respective internal weights 1, 0.01 and 100 to

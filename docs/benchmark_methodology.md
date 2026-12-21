@@ -7,16 +7,16 @@ use the same transform, so their agreement measures quadrature accuracy.
 
 The independent simulation uses full-truncation Euler. At each step,
 
-\[
+$$
 v_n^+=\max(v_n,0),\quad
 v_{n+1}=v_n+\kappa(\theta-v_n^+)\Delta t+
 \xi\sqrt{v_n^+\Delta t}Z_v,
-\]
+$$
 
-\[
+$$
 \log S_{n+1}=\log S_n+(r-q-v_n^+/2)\Delta t+
 \sqrt{v_n^+\Delta t}(\rho Z_v+\sqrt{1-\rho^2}Z_\perp).
-\]
+$$
 
 The path estimate discounts the European payoff. Simulate pairs with opposite
 normal shocks, then compute the mean and standard error from independent pair

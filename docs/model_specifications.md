@@ -4,11 +4,11 @@
 
 Each estimator learns the normalised call price
 
-\[
+$$
 f(x)=C(S,K,T,r,q,v_0,\theta,\kappa,\xi,\rho)/S,
-\]
+$$
 
-where the feature vector contains relative strike (K/S), maturity, the two rates
+where the feature vector contains relative strike $K/S$, maturity, the two rates
 and the five Heston variance and correlation parameters. This representation
 makes homogeneity structural and removes arbitrary currency scale. The pricing
 interface multiplies the prediction by spot, obtains puts from put-call parity and

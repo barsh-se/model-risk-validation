@@ -6,12 +6,12 @@ Model fitting uses the training and development partitions. The evaluation comma
 checks the model specification, previously recorded data hashes and fitted model
 artifact checksums before scoring the independent holdout.
 
-For contract i, with reference value V and approximation V̂, define the signed
+For contract $i$, with reference value $V$ and approximation $\hat V$, define the signed
 error and normalised error:
 
-\[
+$$
 e_i=\hat V_i-V_i,\qquad \tilde e_i=e_i/S_i.
-\]
+$$
 
 The tables report mean absolute, root mean squared, median absolute, maximum absolute,
 mean signed, 95th and 99th percentile absolute errors in currency and spot units.
@@ -32,14 +32,14 @@ variance boundary criterion. Report contract and market counts for each bucket.
 For each contract, vary spot and strike individually by plus and minus 2% with the
 other inputs held constant. For calls, the inequalities are
 
-\[
+$$
 C(S-h,K)\le C(S,K)\le C(S+h,K),
 \quad C(S,K-h)\ge C(S,K)\ge C(S,K+h),
-\]
+$$
 
-\[
+$$
 C(S,K-h)-2C(S,K)+C(S,K+h)\ge0.
-\]
+$$
 
 Put inequalities have the opposite monotonic directions and the same convexity
 requirement. A separate test scales spot and strike by 1.5 and compares the

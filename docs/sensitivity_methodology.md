@@ -6,21 +6,21 @@ Let V denote the currency price of one option. The project uses these sensitivit
 
 | Greek | Definition and units |
 |---|---|
-| Delta | ∂V/∂S, currency change per unit of spot |
-| Gamma | ∂²V/∂S², curvature per squared unit of spot |
-| Vega | 0.01 ∂V/∂σ₀, where σ₀ = √v₀ |
-| Theta | −(∂V/∂T)/365, calendar-day time decay |
-| Rho | 0.01 ∂V/∂r, value change per percentage point of interest rate |
-| Dividend rho | 0.01 ∂V/∂q |
-| Long-run vega | 0.01 ∂V/∂√θ |
+| Delta | $\partial V/\partial S$, currency change per unit of spot |
+| Gamma | $\partial^2 V/\partial S^2$, curvature per squared unit of spot |
+| Vega | $0.01\,\partial V/\partial\sigma_0$, where $\sigma_0=\sqrt{v_0}$ |
+| Theta | $-(\partial V/\partial T)/365$, calendar-day time decay |
+| Rho | $0.01\,\partial V/\partial r$, value change per percentage point of interest rate |
+| Dividend rho | $0.01\,\partial V/\partial q$ |
+| Long-run vega | $0.01\,\partial V/\partial\sqrt{\theta}$ |
 | Mean reversion, vol of variance and correlation | Derivatives per unit of their respective Heston parameters |
 
 For independent finite differences, at physical parameter x with perturbation h,
 
-\[
+$$
 V_x\approx\frac{V(x+h)-V(x-h)}{2h},
 \qquad V_{SS}\approx\frac{V(S+h)-2V(S)+V(S-h)}{h^2}.
-\]
+$$
 
 Use second-order one-sided first differences near admissible parameter boundaries.
 For Vega, bump volatility before squaring to obtain the variance input. Use the
@@ -29,7 +29,7 @@ the nominal difference step. Black-Scholes analytical Greeks verify the differen
 implementation separately.
 
 For smooth networks, automatic differentiation acts on the physical monetary price.
-It accounts for the change in K/S when spot changes while strike stays fixed.
+It accounts for the change in $K/S$ when spot changes while strike stays fixed.
 Compute second derivatives by differentiating Delta. Evaluate fitted neural weights
 with float64 arithmetic and compare the resulting derivatives with both native
 float32 and promoted float64 finite differences. For the ensemble, average member
@@ -59,19 +59,19 @@ differentiation effects from errors in the learned valuation surface.
 
 For a long European option, compare a static reference-delta hedge with a hedge
 using the candidate Delta. Both portfolios use reference option values for
-scenario repricing. For an instantaneous spot shock ΔS,
+scenario repricing. For an instantaneous spot shock $\Delta S$,
 
-\[
+$$
 P^{ref}=V_H(S+\Delta S)-V_H(S)-\Delta_H\Delta S,
 \qquad
 P^{model}=V_H(S+\Delta S)-V_H(S)-\Delta_M\Delta S.
-\]
+$$
 
 The incremental P&L attributable to the sensitivity error is
 
-\[
+$$
 P^{model}-P^{ref}=(\Delta_H-\Delta_M)\Delta S.
-\]
+$$
 
 The experiment holds maturity and all other Heston parameters fixed. A common
 grid contains positive and negative shocks of 2%, 5%, 10% and 15%. The loss tail
